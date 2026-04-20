@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note.title }} - Notes App{% endblock %}
+
+{% block content %}
+<div class="note-view">
+    <div class="note-view-header">
+        <h1>{{ note.title }}</h1>
+        <div class="note-meta">
+            <span class="note-date">📅 {{ note.created_at.strftime('%d.%m.%Y в %H:%M') }}</span>
+            <span class="note-date">🔄 {{ note.updated_at.strftime('%d.%m.%Y в %H:%M') }}</span>
+        </div>
+    </div>
+
+    <div class="note-view-content">
+        <div class="note-text">
+            {{ note.content }}
+        </div>
+    </div>
+
+    <div class="note-view-actions">
+        <a href="{{ url_for('notes.edit_note', note_id=note.id) }}" class="btn btn-secondary">✏️ Редактировать</a>
+        <form method="POST" action="{{ url_for('notes.delete_note', note_id=note.id) }}" style="display: inline;">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить эту заметку?');">🗑️ Удалить</button>
+        </form>
+        <a href="{{ url_for('notes.list_notes') }}" class="btn btn-primary">← Вернуться к списку</a>
+    </div>
+</div>
+{% endblock %}
+

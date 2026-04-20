@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Мои заметки - Notes App{% endblock %}
+
+{% block content %}
+<div class="notes-header">
+    <h1>📋 Мои заметки</h1>
+    <p class="subtitle">Управляйте своими заметками легко и просто</p>
+</div>
+
+{% if notes %}
+    <div class="notes-grid">
+        {% for note in notes %}
+        <div class="note-card">
+            <div class="note-card-header">
+                <h3>
+                    <a href="{{ url_for('notes.view_note', note_id=note.id) }}" class="note-title">
+                        {{ note.title }}
+                    </a>
+                </h3>
+                <span class="note-date">{{ note.updated_at.strftime('%d.%m.%Y %H:%M') }}</span>
+            </div>
+            <div class="note-card-content">
+                <p>{{ note.content[:150] }}{% if note.content|length > 150 %}...{% endif %}</p>
+            </div>
+            <div class="note-card-footer">
+                <a href="{{ url_for('notes.edit_note', note_id=note.id) }}" class="btn btn-sm btn-secondary">✏️ Редактировать</a>
+                <form method="POST" action="{{ url_for('notes.delete_note', note_id=note.id) }}" style="display: inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Вы уверены?');">🗑️ Удалить</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        <h2>У вас нет заметок</h2>
+        <p>Создайте первую заметку, чтобы начать работу</p>
+        <a href="{{ url_for('notes.create_note') }}" class="btn btn-primary btn-lg">+ Создать заметку</a>
+    </div>
+{% endif %}
+{% endblock %}
+

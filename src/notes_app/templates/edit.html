@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{% if note %}Редактирование{% else %}Создание новой заметки{% endif %} - Notes App{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>{% if note %}✏️ Редактирование заметки{% else %}✍️ Новая заметка{% endif %}</h1>
+
+    <form method="POST" class="note-form">
+        <div class="form-group">
+            <label for="title">Заголовок *</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                class="form-control"
+                placeholder="Введите заголовок заметки"
+                value="{% if note %}{{ note.title }}{% endif %}"
+                required
+                maxlength="200"
+            >
+            <small class="form-text">Максимум 200 символов</small>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Содержание *</label>
+            <textarea
+                id="content"
+                name="content"
+                class="form-control form-control-lg"
+                placeholder="Введите содержание заметки..."
+                rows="10"
+                required
+            >{% if note %}{{ note.content }}{% endif %}</textarea>
+            <small class="form-text">Введите текст вашей заметки</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">
+                {% if note %}💾 Сохранить изменения{% else %}✅ Создать заметку{% endif %}
+            </button>
+            <a href="{{ url_for('notes.list_notes') }}" class="btn btn-secondary btn-lg">← Отмена</a>
+        </div>
+    </form>
+
+    {% if note %}
+    <div class="note-info">
+        <p><strong>Создана:</strong> {{ note.created_at.strftime('%d.%m.%Y в %H:%M') }}</p>
+        <p><strong>Обновлена:</strong> {{ note.updated_at.strftime('%d.%m.%Y в %H:%M') }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
